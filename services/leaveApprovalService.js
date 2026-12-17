@@ -483,6 +483,9 @@ export async function decideHrLeaveRequest({
   }
 
   const trimmedRemarks = remarks?.trim() || "";
+  if (decision === "reject" && !trimmedRemarks) {
+    throw createServiceError("Rejection reason is required.", 400);
+  }
   const requestYear =
     new Date(leave.startDate).getUTCFullYear() || new Date().getFullYear();
   const isUnlimited =
